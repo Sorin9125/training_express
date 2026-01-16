@@ -6,6 +6,8 @@ const port = process.env.PORT;
 const models = require("./models");
 const router = require("./routes");
 
+app.use(express.json());
+
 app.get("/", async (req, res) => {
     return res.status(200).send("merge");
 })
