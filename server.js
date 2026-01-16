@@ -3,6 +3,8 @@ const app = express();
 const dotenv = require("dotenv").config();
 const db = require("./config/db");
 const port = process.env.PORT;
+const models = require("./models");
+const router = require("./routes");
 
 app.get("/", async (req, res) => {
     return res.status(200).send("merge");
@@ -17,6 +19,8 @@ app.get("/reset", async (req, res) => {
         return res.status(500).send("Server error");
     }
 })
+
+app.use("/api", router);
 
 app.listen(port, () => {
     console.log(`Serverul ruleaza pe http://localhost:${port}`);
